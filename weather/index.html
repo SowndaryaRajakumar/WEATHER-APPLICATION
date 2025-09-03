@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🌦 Weather App</h1>
+
+    <div class="search-box">
+      <input type="text" id="city-input" placeholder="Enter city name...">
+      <button id="search-btn">🔍 Search</button>
+      <button id="geo-btn" title="Get weather for your location">📍 My Location</button>
+    </div>
+
+    <div id="weather-info" class="weather-info hidden">
+      <h2 id="city-name"></h2>
+      <div id="local-datetime"></div>
+      <div id="weather-icon"></div>
+      <p id="temperature"></p>
+      <p id="feelslike"></p>
+      <p id="description"></p>
+      <p id="humidity"></p>
+      <p id="wind"></p>
+      <div id="forecast"></div>
+    </div>
+
+    <div id="recent-searches" class="recent-searches"></div>
+
+    <div class="controls">
+      <button id="unit-toggle">°C / °F</button>
+      <button id="theme-toggle">🌙 Toggle Theme</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

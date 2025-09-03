@@ -1,0 +1,225 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #4e8098 0%, #c2b9b0 100%);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  transition: background 0.4s;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+body.rainy { background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%); }
+body.sunny { background: linear-gradient(135deg, #f7971e 0%, #ffd200 100%); }
+body.cloudy { background: linear-gradient(135deg, #757f9a 0%, #d7dde8 100%); }
+
+body.light {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.97);
+  max-width: 420px;
+  margin: 60px auto;
+  padding: 32px 24px;
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(78,128,152,0.13);
+  text-align: center;
+  transition: background 0.4s;
+}
+
+h1 {
+  color: #4e8098;
+  margin-bottom: 24px;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px #4e809822;
+  transition: color 0.4s;
+}
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+  gap: 6px;
+}
+
+#city-input {
+  padding: 10px 14px;
+  border: 2px solid #4e8098;
+  border-radius: 10px 0 0 10px;
+  outline: none;
+  font-size: 16px;
+  width: 60%;
+  background: #f7f7f7;
+  color: #4e8098;
+  transition: border 0.2s, background 0.3s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px #4e809822;
+}
+
+#city-input:focus {
+  border-color: #c2b9b0;
+  background: #fff;
+  box-shadow: 0 4px 16px #c2b9b033;
+}
+
+#search-btn, #geo-btn {
+  padding: 10px 14px;
+  border: none;
+  background: #4e8098;
+  color: #fff;
+  border-radius: 0 10px 10px 0;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px #4e809822;
+}
+
+#geo-btn {
+  border-radius: 10px;
+  background: #c2b9b0;
+  color: #4e8098;
+  margin-left: 4px;
+}
+
+#search-btn:hover, #search-btn:focus,
+#geo-btn:hover, #geo-btn:focus {
+  background: #c2b9b0;
+  color: #4e8098;
+  transform: scale(1.07);
+  box-shadow: 0 4px 16px #c2b9b033;
+}
+
+.weather-info {
+  background: #f7f7f7;
+  border-radius: 14px;
+  padding: 22px 10px;
+  margin-top: 10px;
+  box-shadow: 0 2px 12px #4e809822;
+  display: block;
+  transition: background 0.4s, box-shadow 0.4s;
+  animation: fadeIn 0.7s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+.weather-info.hidden {
+  display: none;
+}
+
+#city-name {
+  font-size: 1.5em;
+  color: #4e8098;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+  transition: color 0.4s;
+  text-shadow: 0 2px 8px #c2b9b022;
+}
+
+#local-datetime {
+  font-size: 1em;
+  color: #4e8098;
+  margin-bottom: 8px;
+}
+
+#weather-icon {
+  font-size: 3rem;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 2px 6px #c2b9b033);
+  transition: filter 0.4s;
+  animation: bounce 1.2s infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0);}
+  to { transform: translateY(-10px);}
+}
+
+#temperature, #feelslike, #description, #humidity, #wind {
+  font-size: 1.1em;
+  margin: 6px 0;
+  color: #4e8098;
+  transition: color 0.4s;
+}
+
+#forecast {
+  margin-top: 18px;
+}
+
+.forecast-day {
+  background: #4e8098;
+  border-radius: 8px;
+  margin: 6px 0;
+  padding: 8px 0;
+  color: #fff;
+  font-size: 1em;
+  box-shadow: 0 1px 4px #c2b9b033;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+  cursor: pointer;
+}
+
+.forecast-day:hover {
+  background: #c2b9b0;
+  color: #4e8098;
+  transform: scale(1.04) rotate(-1deg);
+  box-shadow: 0 4px 16px #c2b9b044;
+}
+
+.recent-searches {
+  margin-top: 18px;
+  color: #888;
+  font-size: 0.98em;
+}
+
+.recent-btn {
+  margin: 2px 4px;
+  padding: 4px 10px;
+  border: none;
+  background: #e0e7ff;
+  color: #4e8098;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.recent-btn:hover {
+  background: #4e8098;
+  color: #fff;
+}
+
+.controls {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+#unit-toggle, #theme-toggle {
+  padding: 10px 18px;
+  border: none;
+  background: #c2b9b0;
+  color: #4e8098;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.2s, color 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px #c2b9b033;
+}
+
+#unit-toggle:hover, #unit-toggle:focus,
+#theme-toggle:hover, #theme-toggle:focus {
+  background: #4e8098;
+  color: #fff;
+  transform: scale(1.07);
+  box-shadow: 0 4px 16px #4e809844;
+}
